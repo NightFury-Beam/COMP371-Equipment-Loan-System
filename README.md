@@ -11,7 +11,7 @@ Students request equipment. Staff approve or reject requests, check equipment ou
 - Git repository: https://github.com/NightFury-Beam/COMP371-Equipment-Loan-System
 - Technical demonstration video: **PENDING: add the accessible video URL for the demonstration.**
 
-The Git repository is private. Invite the instructor and teammate before submitting and confirm they can open it. The video must be accessible to the instructor, show both members participating, target 8 to 12 minutes and stay within 15 minutes. Do not put the video file in the ZIP.
+The Git repository is public and can be viewed without an invitation. The video must be accessible to the instructor, show both members participating, target 8 to 12 minutes and stay within 15 minutes. Do not put the video file in the ZIP.
 
 ## Requirements
 
@@ -128,7 +128,7 @@ The first saves a student, equipment and checked-out loan. The second opens a fr
 - `docs/uml/`: editable PlantUML sources and rendered diagrams.
 - `docs/evidence/`: actual workflow and MongoDB demonstration output captured on December 2, 2026.
 - `documentation.pdf`: requirements, use cases, UML, architecture, decisions, tests and traceability.
-- `contribution-declaration.pdf`: individual forms; both members must complete and verify their own remaining fields before submission.
+- `contribution-declaration.pdf`: individual forms with contribution descriptions, understanding examples and typed name/date fields. Both members should review their own declaration before submission.
 - `docs/DEMO_GUIDE.md`: recording plan and explanation prompts.
 
 ## Rules and limits
@@ -161,7 +161,7 @@ The team reports completing the following work over two days. Each member docume
 
 The supplied Checkpoint 1 proposal is the design starting point. No earlier source repository or completed Checkpoint 2/3 submission was supplied. The repository history begins with the final implementation work on December 2, 2026; it does not represent development in earlier weeks.
 
-Before uploading the final ZIP: add and test the video URL, give the instructor Git access, have each member complete the understanding check and personally confirm their contribution form, replace its PDF, and rerun the package check. The implementation and automated evidence are complete; these team-owned submission items remain.
+Before uploading the final ZIP: add and test the video URL, have both members review their completed declarations, and rebuild the ZIP after adding the link. The repository is public. The implementation, automated evidence and declaration text are complete; the accessible video URL is still missing.
 
 ## References
 
