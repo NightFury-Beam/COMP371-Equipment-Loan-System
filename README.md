@@ -126,7 +126,7 @@ The first saves a student, equipment and checked-out loan. The second opens a fr
 - `presentation/ConsoleApp`: input and output only.
 - `demo/Demo`: repeatable service scenarios and persistence demonstration.
 - `docs/uml/`: editable PlantUML sources and rendered diagrams.
-- `docs/evidence/`: actual build/test and demonstration output captured on December 2, 2026.
+- `docs/evidence/`: actual workflow and MongoDB demonstration output captured on December 2, 2026.
 - `documentation.pdf`: requirements, use cases, UML, architecture, decisions, tests and traceability.
 - `contribution-declaration.pdf`: individual forms; both members must complete and verify their own remaining fields before submission.
 - `docs/DEMO_GUIDE.md`: recording plan and explanation prompts.
