@@ -1,0 +1,65 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+allowmixing
+
+top to bottom direction
+package "Composition root" {
+  class Main
+}
+package presentation {
+  class ConsoleApp
+}
+package application {
+  class LoanService
+  class SampleData
+}
+package repository {
+  interface RepositoryStore <<interface>>
+  interface StudentRepository <<interface>>
+  interface EquipmentRepository <<interface>>
+  interface LoanRepository <<interface>>
+}
+package domain {
+  class "Student, EquipmentItem, Loan" as Records
+  class "LoanState and LoanStates" as States
+  class "LoanPeriodPolicy and policies" as Policies
+}
+package "persistence.memory" {
+  class InMemoryStore
+}
+package "persistence.mongo" {
+  class "MongoStore and Mongo repositories" as Mongo
+}
+database MongoDB
+Main ..> ConsoleApp : constructs
+Main ..> InMemoryStore : memory option
+Main ..> Mongo : default option
+ConsoleApp ..> LoanService
+LoanService ..> repository
+LoanService ..> domain
+SampleData ..> repository
+SampleData ..> Records
+repository ..> Records : application-facing types
+InMemoryStore ..> repository : implements
+Mongo ..> repository : implements
+Mongo ..> Records : converts documents
+Mongo --> MongoDB : Java driver
+note bottom of domain
+  No MongoDB imports in domain or application.
+  Clock is injected into LoanService.
+end note
+
+@enduml

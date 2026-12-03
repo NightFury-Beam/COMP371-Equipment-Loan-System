@@ -1,0 +1,53 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+top to bottom direction
+interface RepositoryStore <<interface>> {
+  +students(): StudentRepository
+  +equipment(): EquipmentRepository
+  +loans(): LoanRepository
+  +transaction(work): T
+}
+class InMemoryStore
+class MongoStore
+interface StudentRepository <<interface>> {
+  +findById(id): Optional<Student>
+  +findAll(): List<Student>
+  +save(student)
+}
+interface EquipmentRepository <<interface>> {
+  +findById(id): Optional<EquipmentItem>
+  +findAll(): List<EquipmentItem>
+  +save(item)
+}
+interface LoanRepository <<interface>> {
+  +findById(id): Optional<Loan>
+  +findAll(): List<Loan>
+  +save(loan)
+}
+class MongoStudentRepository
+class MongoEquipmentRepository
+class MongoLoanRepository
+RepositoryStore <|.. InMemoryStore
+RepositoryStore <|.. MongoStore
+RepositoryStore ..> StudentRepository : returns
+RepositoryStore ..> EquipmentRepository : returns
+RepositoryStore ..> LoanRepository : returns
+StudentRepository <|.. MongoStudentRepository
+EquipmentRepository <|.. MongoEquipmentRepository
+LoanRepository <|.. MongoLoanRepository
+
+@enduml

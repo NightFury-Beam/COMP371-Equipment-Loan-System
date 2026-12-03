@@ -1,0 +1,3 @@
+PROCESS 1: student, equipment and loan saved to MongoDB.
+Loan DEMO-L-FINAL-20261202 status=CHECKED_OUT due=2026-12-05
+Equipment available=false

@@ -1,0 +1,56 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+top to bottom direction
+class Student {
+  student ID
+  name
+  active enrolment
+}
+class Loan {
+  loan ID
+  status
+  request date
+  check-out date
+  due date
+  return date
+  late return
+  decision reason
+}
+class "Equipment item" as Item {
+  asset ID
+  name
+  availability
+}
+class "Equipment category" as Category {
+  camera or laptop
+  loan period
+}
+Student "1" -- "0..*" Loan : requests
+Loan "0..*" -- "1" Item : concerns
+Item "0..*" -- "1" Category : belongs to
+note bottom of Loan
+  Requested, approved, rejected,
+  checked out, overdue, returned.
+  A student may have at most
+  three open loans.
+end note
+note bottom of Category
+  Camera: 3 days
+  Laptop: 7 days
+end note
+
+@enduml

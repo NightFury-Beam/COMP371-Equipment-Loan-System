@@ -1,0 +1,58 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+top to bottom direction
+class LoanService
+interface LoanPeriodPolicy <<interface>> {
+  +days(): int
+}
+class CameraLoanPolicy {
+  +days(): int
+}
+class LaptopLoanPolicy {
+  +days(): int
+}
+LoanService --> LoanPeriodPolicy : selects by category
+LoanPeriodPolicy <|.. CameraLoanPolicy
+LoanPeriodPolicy <|.. LaptopLoanPolicy
+class Loan
+class LoanStates {
+  +forStatus(status): LoanState
+}
+interface LoanState <<interface>> {
+  +approve(loan): Loan
+  +reject(loan, reason): Loan
+  +checkOut(loan, date, days): Loan
+  +returnOn(loan, date): Loan
+  +flagOverdue(loan, date): Loan
+}
+class RequestedState
+class ApprovedState
+class CheckedOutState
+LoanService ..> Loan
+Loan ..> LoanStates : selects current state
+Loan ..> LoanState : delegates action
+LoanStates --> LoanState : registry
+LoanState <|.. RequestedState
+LoanState <|.. ApprovedState
+LoanState <|.. CheckedOutState
+note bottom of LoanState
+  OverdueState, ReturnedState and RejectedState
+  also implement LoanState (omitted for space).
+  All six are nested classes in LoanStates.
+end note
+
+@enduml

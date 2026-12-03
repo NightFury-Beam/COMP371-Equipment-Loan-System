@@ -1,0 +1,58 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+skinparam defaultFontSize 17
+actor Staff
+participant ":ConsoleApp" as UI
+participant ":LoanService" as S
+participant "store\n:RepositoryStore" as Store
+participant "loans\n:LoanRepository" as Loans
+participant "items\n:EquipmentRepository" as Items
+participant "loan:Loan" as Loan
+Staff -> UI : Check out approved loan
+UI -> S : checkOut(loanId)
+S -> Store : transaction(work)
+activate Store
+Store -> S : execute work callback
+S -> Loans : findById(loanId)
+Loans --> S : approved loan
+S -> Items : findById(equipmentId)
+Items --> S : item
+S -> S : selected LoanPeriodPolicy.days()
+S -> Loan : checkOut(today, days)
+note right of Loan : Delegates to ApprovedState
+Loan --> S : new CHECKED_OUT loan with due date
+S -> S : Recheck student eligibility\nusing student repository and history
+alt item is unavailable
+  S --> Store : throw RuleViolation
+  Store --> S : rollback and propagate
+  S --> UI : RuleViolation
+  UI --> Staff : Rejection; no changes saved
+else item is available
+  S -> Items : save(item.withAvailability(false))
+  S -> Loans : save(checkedOutLoan)
+  S --> Store : checkedOutLoan
+  Store --> S : commit both changes
+  S --> UI : checkedOutLoan
+  UI --> Staff : Status and due date
+end
+deactivate Store
+note over Store
+  MongoStore uses a MongoDB transaction.
+  Either both writes commit or neither does.
+end note
+
+@enduml

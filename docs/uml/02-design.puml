@@ -1,0 +1,56 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+top to bottom direction
+class ConsoleApp {
+  +run()
+}
+class LoanService {
+  -store: RepositoryStore
+  -clock: Clock
+  -policies: Map
+  +request(studentId, equipmentId): Loan
+  +approve(id): Loan
+  +reject(id, reason): Loan
+  +checkOut(id): Loan
+  +returnLoan(id): Loan
+  +flagOverdue(): int
+}
+interface RepositoryStore <<interface>> {
+  +students(): StudentRepository
+  +equipment(): EquipmentRepository
+  +loans(): LoanRepository
+  +transaction(work): T
+}
+class Loan <<immutable record>> {
+  -status: LoanStatus
+  +approve(): Loan
+  +reject(reason): Loan
+  +checkOut(date, days): Loan
+  +returnOn(date): Loan
+  +flagOverdue(date): Loan
+}
+interface LoanState <<interface>>
+interface LoanPeriodPolicy <<interface>> {
+  +days(): int
+}
+ConsoleApp -down-> LoanService
+LoanService -down-> RepositoryStore
+LoanService -right-> LoanPeriodPolicy
+LoanService ..> Loan : coordinates
+Loan ..> LoanState : delegates via LoanStates
+
+@enduml

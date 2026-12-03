@@ -1,0 +1,54 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+skinparam defaultFontSize 17
+actor Student
+participant ":ConsoleApp" as UI
+participant ":LoanService" as S
+participant "store\n:RepositoryStore" as Store
+participant "students\n:StudentRepository" as Students
+participant "items\n:EquipmentRepository" as Items
+participant "loans\n:LoanRepository" as Loans
+Student -> UI : Request equipment
+UI -> S : request(studentId, equipmentId)
+S -> Store : transaction(work)
+activate Store
+Store -> S : execute work callback
+S -> Students : findById(studentId)
+Students --> S : Student
+S -> Items : findById(equipmentId)
+Items --> S : EquipmentItem
+S -> Loans : findAll()
+Loans --> S : loans for eligibility/history
+S -> S : Validate active student, no overdue,\nopen count < 3, available item,\nno duplicate request
+alt rule fails
+  S --> Store : throw RuleViolation
+  Store --> S : rollback and propagate
+  S --> UI : RuleViolation
+  UI --> Student : Clear reason; no changes
+else all checks pass
+  S -> Loans : findById(newLoanId)
+  Loans --> S : empty
+  S -> S : Loan.request(..., today)
+  S -> Loans : save(requestedLoan)
+  S --> Store : requestedLoan
+  Store --> S : commit result
+  S --> UI : Loan in REQUESTED state
+  UI --> Student : Loan ID and status
+end
+deactivate Store
+
+@enduml

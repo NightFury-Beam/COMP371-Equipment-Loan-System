@@ -1,0 +1,2 @@
+PROCESS 2: retrieved student, unavailable equipment and CHECKED_OUT loan after restart.
+RETURN: RETURNED

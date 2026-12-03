@@ -1,0 +1,69 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< comp371:equipment-loan-system >--------------------
+[INFO] Building equipment-loan-system 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ equipment-loan-system ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ equipment-loan-system ---
+[INFO] skip non existing resourceDirectory C:\Users\dhruv\Documents\Codex\2026-09-13\rea\outputs\FinalProject\equipment-loan-system\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ equipment-loan-system ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 26 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ equipment-loan-system ---
+[INFO] skip non existing resourceDirectory C:\Users\dhruv\Documents\Codex\2026-09-13\rea\outputs\FinalProject\equipment-loan-system\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ equipment-loan-system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ equipment-loan-system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running comp371.equipment.ConsoleAppTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in comp371.equipment.ConsoleAppTest
+[INFO] Running comp371.equipment.LoanServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.270 s -- in comp371.equipment.LoanServiceTest
+[INFO] Running comp371.equipment.LoanStateTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in comp371.equipment.LoanStateTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ equipment-loan-system ---
+[INFO] Building jar: C:\Users\dhruv\Documents\Codex\2026-09-13\rea\outputs\FinalProject\equipment-loan-system\target\equipment-loan-system-1.0.0.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ equipment-loan-system ---
+[INFO] Including org.mongodb:mongodb-driver-sync:jar:5.5.1 in the shaded jar.
+[INFO] Including org.mongodb:bson:jar:5.5.1 in the shaded jar.
+[INFO] Including org.mongodb:mongodb-driver-core:jar:5.5.1 in the shaded jar.
+[INFO] Including org.mongodb:bson-record-codec:jar:5.5.1 in the shaded jar.
+[WARNING] bson-5.5.1.jar, mongodb-driver-core-5.5.1.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/native-image/native-image.properties
+[WARNING]   - META-INF/native-image/reflect-config.json
+[WARNING] bson-5.5.1.jar, bson-record-codec-5.5.1.jar, equipment-loan-system-1.0.0.jar, mongodb-driver-core-5.5.1.jar, mongodb-driver-sync-5.5.1.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing C:\Users\dhruv\Documents\Codex\2026-09-13\rea\outputs\FinalProject\equipment-loan-system\target\equipment-loan-system-1.0.0.jar with C:\Users\dhruv\Documents\Codex\2026-09-13\rea\outputs\FinalProject\equipment-loan-system\target\equipment-loan-system-1.0.0-shaded.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.431 s
+[INFO] Finished at: 2026-12-02T18:57:53-07:00
+[INFO] ------------------------------------------------------------------------

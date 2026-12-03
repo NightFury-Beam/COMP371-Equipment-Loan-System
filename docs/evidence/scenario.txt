@@ -1,0 +1,14 @@
+Campus Equipment Desk - reproducible scenario (in-memory, dates controlled)
+F1 REQUEST: REQUESTED
+F2 APPROVE: APPROVED
+F3 CHECK OUT: CHECKED_OUT; due=2026-12-04
+REJECTED [Unavailable item]: Equipment is unavailable.
+REJECTED [Inactive student]: Student is inactive.
+F2 REJECT: REJECTED
+F5 FLAG OVERDUE: 1 loan; status=OVERDUE
+REJECTED [Overdue borrower]: Return overdue equipment before requesting or checking out another item.
+F4 RETURN: RETURNED; late=true
+CAM01 available again: true
+New request after return: REQUESTED
+REJECTED [Return before check-out]: Cannot return a loan in REQUESTED state.
+SCENARIO COMPLETE

@@ -1,0 +1,45 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+start
+:Staff enters loan ID;
+:Begin transaction and load loan;
+if (Loan exists, is held, and\nreturn date is valid?) then (yes)
+else (no)
+  :Rollback and show specific reason;
+  stop
+endif
+if (Today > due date?) then (yes)
+  :Record late return;
+else (no)
+  :Record on-time return;
+endif
+:Create RETURNED loan snapshot;
+:Load equipment item;
+if (Equipment exists?) then (yes)
+else (no)
+  :Rollback and report missing equipment;
+  stop
+endif
+:Save available equipment\nand returned loan;
+if (Transaction commits?) then (yes)
+  :Show return date and late flag;
+else (no)
+  :Abort and report database failure;
+endif
+stop
+
+@enduml

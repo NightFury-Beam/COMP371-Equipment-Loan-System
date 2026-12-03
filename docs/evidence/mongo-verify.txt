@@ -1,0 +1,2 @@
+PROCESS 3: RETURNED status and restored equipment availability survived another restart.
+MONGODB PERSISTENCE VERIFIED

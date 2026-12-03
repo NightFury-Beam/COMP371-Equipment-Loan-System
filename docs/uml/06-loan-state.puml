@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam ArrowColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 240
+hide circle
+skinparam classBackgroundColor white
+skinparam noteBackgroundColor white
+hide empty members
+
+hide empty description
+[*] --> Requested : request [eligible and available]
+Requested --> Approved : approve()
+Requested --> Rejected : reject(nonblank reason)
+Approved --> CheckedOut : checkOut(date, days)\n[eligible and item available]\n/ set due date, mark item unavailable
+CheckedOut --> Overdue : flagOverdue(date)\n[date > due date]
+CheckedOut --> Returned : returnOn(date)\n/ record date and late flag; release item
+Overdue --> Returned : returnOn(date)\n/ record late return; release item
+Rejected --> [*]
+Returned --> [*]
+note right of Requested
+  Names correspond to LoanStatus values.
+  A request or approval does not reserve equipment.
+end note
+note bottom of Returned
+  All unshown action transitions are rejected.
+  Due date itself is on time.
+  Repeated overdue sweeps leave state unchanged.
+end note
+
+@enduml
