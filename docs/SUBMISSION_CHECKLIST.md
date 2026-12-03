@@ -7,9 +7,11 @@
 - [x] Design decisions and feature-to-test traceability are documented.
 - [x] Private Git repository created with actual current development commits.
 - [ ] Instructor and Faneesh have access to the private Git repository.
-- [ ] Both members record the 8 to 12 minute technical demonstration (maximum 15).
+- [x] Both members report presenting half of the demonstration.
+- [ ] Confirm the recording meets the 8 to 12 minute target (maximum 15) and is accessible.
 - [ ] Accessible video URL replaces the placeholder in README.md.
-- [ ] Each member completes and verifies their contribution declaration.
+- [x] Both members' reported contributions are entered in the declarations.
+- [ ] Each member completes the understanding check and personally confirms their declaration.
 - [ ] Updated contribution-declaration.pdf replaces the draft in the package.
 - [ ] Final ZIP is rebuilt after these edits and checked before upload.
 

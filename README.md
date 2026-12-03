@@ -9,7 +9,7 @@ Students request equipment. Staff approve or reject requests, check equipment ou
 ## Project links
 
 - Git repository: https://github.com/NightFury-Beam/COMP371-Equipment-Loan-System
-- Technical demonstration video: **PENDING: add the accessible video URL after both members record the demonstration.**
+- Technical demonstration video: **PENDING: add the accessible video URL for the demonstration.**
 
 The Git repository is private. Invite the instructor and teammate before submitting and confirm they can open it. The video must be accessible to the instructor, show both members participating, target 8 to 12 minutes and stay within 15 minutes. Do not put the video file in the ZIP.
 
@@ -145,11 +145,23 @@ This is a single-operator console application for a small campus inventory. Repo
 - **Duplicate demo ID:** choose a new run label for the write step; use that same label for its subsequent steps.
 - **No sample rows:** start with `--seed` or register records using the menu.
 
+## Team contributions
+
+The team reports completing the following work over two days. Each member documented their areas and presented half of the demonstration.
+
+| Area | Dhruv Jakhar | Faneesh Juneja |
+| --- | --- | --- |
+| Requirements and modelling | I developed the request, approval/rejection and checkout requirements, and the request and checkout use cases. | I prepared the initial proposal, developed the return and overdue requirements, and wrote the return use case. |
+| Design and architecture | I worked on the loan-duration Strategy, service responsibilities and sequence diagrams. | I worked on loan-state behaviour, repository design, and the activity and state diagrams. |
+| Implementation | I implemented the request, approve/reject and checkout workflows and console integration. | I implemented the return and overdue workflows, MongoDB repositories and persistence. |
+| Testing and integration | I tested eligibility, loan limits, duplicate requests, approvals and checkout. | I checked returns, overdue processing, state transitions and persistence, including data surviving restart. |
+| Documentation and demonstration | I documented these workflows and the Strategy pattern, and presented my half of the demonstration. | I documented these workflows, State and MongoDB, and presented my half of the demonstration. |
+
 ## Development history and final handoff
 
 The supplied Checkpoint 1 proposal is the design starting point. No earlier source repository or completed Checkpoint 2/3 submission was supplied. The repository history begins with the final implementation work on December 2, 2026; it does not represent development in earlier weeks.
 
-Before uploading the final ZIP: add and test the video URL, give the instructor Git access, have each member complete and confirm their contribution form, replace its PDF, and rerun the package check. The implementation and automated evidence are complete; these team-owned submission items remain.
+Before uploading the final ZIP: add and test the video URL, give the instructor Git access, have each member complete the understanding check and personally confirm their contribution form, replace its PDF, and rerun the package check. The implementation and automated evidence are complete; these team-owned submission items remain.
 
 ## References
 
