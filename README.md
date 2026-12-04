@@ -11,8 +11,6 @@ Students request equipment. Staff approve or reject requests, check equipment ou
 - Git repository: https://github.com/NightFury-Beam/COMP371-Equipment-Loan-System
 - Technical demonstration video: [Final project demonstration](https://drive.google.com/file/d/1FbJabrW1QEqJOinpQprvIwcIO3LZRRYL/view?usp=sharing)
 
-The Git repository is public and can be viewed without an invitation. The video must be accessible to the instructor, show both members participating, target 8 to 12 minutes and stay within 15 minutes. Do not put the video file in the ZIP.
-
 ## Requirements
 
 - Tested with **Eclipse Temurin JDK 21.0.13.1+2-LTS**, Windows x64.
