@@ -50,7 +50,7 @@ Test reports are generated in `target/surefire-reports`. The tests cover eligibi
 $env:MONGODB_URI = [Environment]::GetEnvironmentVariable('MONGODB_URI', 'User')
 ```
 
-Do not echo this variable, screenshot the connection configuration, or commit an `.env` file. No real URI is included in this project.
+Keep database credentials outside source control.
 
 The application creates `students`, `equipment` and `loans` collections when needed. IDs are stored as MongoDB `_id` values. Dates are ISO calendar-date strings, such as `2026-12-02`. The date comes from the computer's default time zone in interactive mode. Checkout and return update the loan and equipment in the same MongoDB transaction.
 
@@ -101,7 +101,7 @@ For all five workflows and important rejections without waiting days:
 java -jar target/equipment-loan-system-1.0.0.jar --demo
 ```
 
-This is explicitly an **in-memory scenario with controlled dates**, not Atlas evidence. It shows a camera checked out on December 1, due December 4, and returned late on December 5. The same service and domain classes are used by the interactive application.
+This scenario uses **in-memory storage and controlled dates**. It shows a camera checked out on December 1, due December 4, and returned late on December 5. The same service and domain classes are used by the interactive application.
 
 For persistence across real application runs, choose a NEW run label each time (letters, digits, hyphens or underscores; maximum 40 characters). Execute these as three separate commands:
 
@@ -126,14 +126,13 @@ The first saves a student, equipment and checked-out loan. The second opens a fr
 - `docs/uml/`: editable PlantUML sources and rendered diagrams.
 - `docs/evidence/`: actual workflow and MongoDB demonstration output captured on December 2, 2026.
 - `documentation.pdf`: requirements, use cases, UML, architecture, decisions, tests and traceability.
-- `contribution-declaration.pdf`: individual forms with contribution descriptions, understanding examples and typed name/date fields. Both members should review their own declaration before submission.
-- `docs/DEMO_GUIDE.md`: recording plan and explanation prompts.
+- `contribution-declaration.pdf`: individual contribution declarations for both team members.
 
 ## Rules and limits
 
 There are five core features: request, review, checkout, return and overdue processing. Search, history and registration support those workflows. Open loans include REQUESTED, APPROVED, CHECKED_OUT and OVERDUE; returned and rejected loans do not count toward the limit of three. Approval does not reserve an item. Availability and student eligibility are checked again at checkout. A loan is overdue only after its due date, not on that date. A past-due loan blocks new requests even before the explicit overdue sweep.
 
-This is a single-operator console application for a small campus inventory. Repository queries load collections and filter in memory. Transactions protect related writes, but concurrent multi-client enforcement of the per-student loan limit is not claimed. Multi-user authorization, scheduling, cancellation of approved requests, fines, email and a GUI are outside scope. Do not use real student personal information in the sample environment.
+This is a single-operator console application for a small campus inventory. Repository queries load collections and filter in memory. Transactions protect related writes, but concurrent multi-client enforcement of the per-student loan limit is not claimed. Multi-user authorization, scheduling, cancellation of approved requests, fines, email and a GUI are outside scope.
 
 ## Troubleshooting
 
@@ -145,7 +144,7 @@ This is a single-operator console application for a small campus inventory. Repo
 
 ## Team contributions
 
-The team reports completing the following work over two days. Each member documented their areas and presented half of the demonstration.
+The following table summarizes each member's contributions.
 
 | Area | Dhruv Jakhar | Faneesh Juneja |
 | --- | --- | --- |
@@ -154,12 +153,6 @@ The team reports completing the following work over two days. Each member docume
 | Implementation | I implemented the request, approve/reject and checkout workflows and console integration. | I implemented the return and overdue workflows, MongoDB repositories and persistence. |
 | Testing and integration | I tested eligibility, loan limits, duplicate requests, approvals and checkout. | I checked returns, overdue processing, state transitions and persistence, including data surviving restart. |
 | Documentation and demonstration | I documented these workflows and the Strategy pattern, and presented my half of the demonstration. | I documented these workflows, State and MongoDB, and presented my half of the demonstration. |
-
-## Development history and final handoff
-
-The supplied Checkpoint 1 proposal is the design starting point. No earlier source repository or completed Checkpoint 2/3 submission was supplied. The repository history begins with the final implementation work on December 2, 2026; it does not represent development in earlier weeks.
-
-The final demonstration link is included above. Its Google Drive page opens without sign-in. Before uploading, confirm the video plays for a signed-out viewer, includes both members and stays within 15 minutes. Both members should review their completed declarations. The repository is public and the submission ZIP includes the final document updates.
 
 ## References
 
