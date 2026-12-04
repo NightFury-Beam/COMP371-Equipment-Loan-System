@@ -9,7 +9,7 @@ Students request equipment. Staff approve or reject requests, check equipment ou
 ## Project links
 
 - Git repository: https://github.com/NightFury-Beam/COMP371-Equipment-Loan-System
-- Technical demonstration video: **PENDING: add the accessible video URL for the demonstration.**
+- Technical demonstration video: [Final project demonstration](https://drive.google.com/file/d/1FbJabrW1QEqJOinpQprvIwcIO3LZRRYL/view?usp=sharing)
 
 The Git repository is public and can be viewed without an invitation. The video must be accessible to the instructor, show both members participating, target 8 to 12 minutes and stay within 15 minutes. Do not put the video file in the ZIP.
 
@@ -161,7 +161,7 @@ The team reports completing the following work over two days. Each member docume
 
 The supplied Checkpoint 1 proposal is the design starting point. No earlier source repository or completed Checkpoint 2/3 submission was supplied. The repository history begins with the final implementation work on December 2, 2026; it does not represent development in earlier weeks.
 
-Before uploading the final ZIP: add and test the video URL, have both members review their completed declarations, and rebuild the ZIP after adding the link. The repository is public. The implementation, automated evidence and declaration text are complete; the accessible video URL is still missing.
+The final demonstration link is included above. Its Google Drive page opens without sign-in. Before uploading, confirm the video plays for a signed-out viewer, includes both members and stays within 15 minutes. Both members should review their completed declarations. The repository is public and the submission ZIP includes the final document updates.
 
 ## References
 

@@ -62,4 +62,6 @@ State the single-console scope and any remaining limitations honestly. Each memb
 
 ## After recording
 
-Upload the video to a service you control. Use an unlisted link or sharing permissions that allow the instructor to view it. Test the link in a signed-out/private window or with the intended viewer's access. Replace the README video placeholder and review both completed contribution forms. If any form changes, export/merge it again as contribution-declaration.pdf. Rebuild the submission ZIP after adding the video link. Never invent a video URL or claim that access was verified before testing it.
+The final recording is available at https://drive.google.com/file/d/1FbJabrW1QEqJOinpQprvIwcIO3LZRRYL/view?usp=sharing
+
+The link is included in README.md. Its Drive page opens without sign-in. Before submission, check playback in a signed-out window and confirm the combined recording stays within 15 minutes. Both members should review their completed declarations. The ZIP has been rebuilt with the final video link.
